@@ -208,12 +208,12 @@
   "testCaseLabel" : "staleEtagAccepted"
 }, {
   "code" : 200,
-  "descriptiveName" : "Schema Violation: Received A Response From API With A Structure/Data That Is Not Matching Its Schema",
-  "fullDescription" : "A schema, like for example OpenAPI for REST, defines the structures not only of the inputs but also the outputs of the API. If what returned by an API is not conforming to its schema, then it is a clear fault. However, whether the fault is in the API (i.e., it does not conform to the schema) or in the schema itself (i.e., it is underspecified, or having mistakes) is something that cannot be known for sure without debugging the issue.",
+  "descriptiveName" : "Received User Error Response When Sending Valid Data",
+  "fullDescription" : "The converse of 'Received Success Response When Sending Wrong Data'. If all input data satisfies the types and constraints defined in the schema, then the API should not mark the request as 'user error' (e.g., with a 400 or 422 in REST). Status codes that do not depend on data validity, like 401, 403, 404, 409 and 429, are not considered here. Either the schema is incorrect (e.g., it is missing some constraints), or the API rejects valid data. As OpenAPI is not able to express all possible types of input constraints (e.g., inter-parameter dependencies), depending on the API this oracle might lead to some false positives.",
   "group" : "G_2XX",
-  "id" : "SCHEMA_INVALID_RESPONSE",
-  "label" : "F200:Schema Violation: Received A Response From API With A Structure/Data That Is Not Matching Its Schema",
-  "testCaseLabel" : "returnsMismatchResponseWithSchema"
+  "id" : "SCHEMA_VALID_INPUT_REJECTED",
+  "label" : "F200:Received User Error Response When Sending Valid Data",
+  "testCaseLabel" : "rejectedValidInputs"
 }, {
   "code" : 201,
   "descriptiveName" : "Schema Violation: Invalid Allow HTTP Header",
@@ -256,20 +256,36 @@
   "testCaseLabel" : "501OnDeclaredEndpoint"
 }, {
   "code" : 206,
+  "descriptiveName" : "Schema Violation: Received A Status Code From API That Is Not Matching Its Schema",
+  "fullDescription" : "A schema, like for example OpenAPI for REST, defines which status codes to expect from an endpoint. If what returned by an API is not conforming to what declared in the schema, then it is a clear fault. But, a schema might still define a 'catch-all' definition for errors, like 'default' for codes in OpenAPI. In those cases, it would not be a fault. At any rate, whether a detected fault is in the API (i.e., it does not conform to the schema) or in the schema itself (i.e., it is underspecified, or having mistakes) is something that cannot be known for sure without debugging the issue.",
+  "group" : "G_2XX",
+  "id" : "SCHEMA_INVALID_RESPONSE_STATUS",
+  "label" : "F206:Schema Violation: Received A Status Code From API That Is Not Matching Its Schema",
+  "testCaseLabel" : "returnsUnknownStatusCode"
+}, {
+  "code" : 207,
+  "descriptiveName" : "Schema Violation: Received A Body Response From API With A Structure/Data That Is Not Matching Its Schema",
+  "fullDescription" : "A schema, like for example OpenAPI for REST, defines the structures not only of the inputs but also the outputs of the API. If what returned by an API is not conforming to its schema, then it is a clear fault. However, whether the fault is in the API (i.e., it does not conform to the schema) or in the schema itself (i.e., it is underspecified, or having mistakes) is something that cannot be known for sure without debugging the issue.",
+  "group" : "G_2XX",
+  "id" : "SCHEMA_INVALID_RESPONSE_BODY",
+  "label" : "F207:Schema Violation: Received A Body Response From API With A Structure/Data That Is Not Matching Its Schema",
+  "testCaseLabel" : "returnsMismatchResponseWithSchema"
+}, {
+  "code" : 208,
+  "descriptiveName" : "Schema Violation: Received Meta-Data Headers From API With A Structure/Data That Is Not Matching Its Schema",
+  "fullDescription" : "A schema, like for example OpenAPI for REST, defines the structures not only of the inputs but also the outputs of the API, including possible meta-data like HTTP headers. If what returned by an API is not conforming to its schema, then it is a clear fault. In the case of HTTP headers, though, extra received headers are usually not problematic. What is problematic is a returned header that is specified in the schema, but then the returned value is not compliant with the defined constraints. However, whether the fault is in the API (i.e., it does not conform to the schema) or in the schema itself (i.e., it is underspecified, or having mistakes) is something that cannot be known for sure without debugging the issue.",
+  "group" : "G_2XX",
+  "id" : "SCHEMA_INVALID_RESPONSE_HEADERS",
+  "label" : "F208:Schema Violation: Received Meta-Data Headers From API With A Structure/Data That Is Not Matching Its Schema",
+  "testCaseLabel" : "returnsMismatchHeadersWithSchema"
+}, {
+  "code" : 209,
   "descriptiveName" : "Received Success Response When Sending Wrong Data",
   "fullDescription" : "API inputs might have constraints (e.g., integers in a specific range, and strings matching a given regular expression). Also, they need be to of specific types (e.g., integers, booleans, strings, dates, arrays and objects). If some input data does not satisfy the type on constraints defined in the schema, then the API should mark the request as 'user error'. However, if for any reason the request is processed successfully, then it is a fault. Either the schema is incorrect, or the API is not properly discarding invalid data.",
   "group" : "G_2XX",
   "id" : "SCHEMA_VALIDATION_BYPASS",
-  "label" : "F206:Received Success Response When Sending Wrong Data",
+  "label" : "F209:Received Success Response When Sending Wrong Data",
   "testCaseLabel" : "successOnInvalidInputs"
-}, {
-  "code" : 207,
-  "descriptiveName" : "Received User Error Response When Sending Valid Data",
-  "fullDescription" : "The converse of 'Received Success Response When Sending Wrong Data'. If all input data satisfies the types and constraints defined in the schema, then the API should not mark the request as 'user error' (e.g., with a 400 or 422 in REST). Status codes that do not depend on data validity, like 401, 403, 404, 409 and 429, are not considered here. Either the schema is incorrect (e.g., it is missing some constraints), or the API rejects valid data. As OpenAPI is not able to express all possible types of input constraints (e.g., inter-parameter dependencies), depending on the API this oracle might lead to some false positives.",
-  "group" : "G_2XX",
-  "id" : "SCHEMA_VALID_INPUT_REJECTED",
-  "label" : "F207:Received User Error Response When Sending Valid Data",
-  "testCaseLabel" : "rejectedValidInputs"
 }, {
   "code" : 300,
   "descriptiveName" : "SQL Injection (SQLi)",

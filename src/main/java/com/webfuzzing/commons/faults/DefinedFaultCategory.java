@@ -110,14 +110,16 @@ public enum DefinedFaultCategory implements FaultCategory {
 
     // 2xx: schema
 
-    SCHEMA_INVALID_RESPONSE(200, "Schema Violation: Received A Response From API With A Structure/Data That Is Not Matching Its Schema",
-            "returnsMismatchResponseWithSchema",
-            "A schema, like for example OpenAPI for REST, defines the structures not only of the inputs but" +
-                    " also the outputs of the API." +
-                    " If what returned by an API is not conforming to its schema, then it is a clear fault." +
-                    " However, whether the fault is in the API (i.e., it does not conform to the schema) or in the schema" +
-                    " itself (i.e., it is underspecified, or having mistakes) is something that cannot be known for" +
-                    " sure without debugging the issue."),
+    SCHEMA_VALID_INPUT_REJECTED(200, "Received User Error Response When Sending Valid Data",
+            "rejectedValidInputs",
+            "The converse of 'Received Success Response When Sending Wrong Data'." +
+                    " If all input data satisfies the types and constraints defined in the schema, then the API should not" +
+                    " mark the request as 'user error' (e.g., with a 400 or 422 in REST)." +
+                    " Status codes that do not depend on data validity, like 401, 403, 404, 409 and 429, are not" +
+                    " considered here." +
+                    " Either the schema is incorrect (e.g., it is missing some constraints), or the API rejects valid data." +
+                    " As OpenAPI is not able to express all possible types of input constraints (e.g., inter-parameter dependencies)," +
+                    " depending on the API this oracle might lead to some false positives."),
     SCHEMA_INVALID_ALLOW(201, "Schema Violation: Invalid Allow HTTP Header", "invalidAllow",
             "A returned Allow header specifies what operations (e.g., GET and PATCH) are available on a resource." +
                     " For consistency, this needs to match what actually defined in the schema of the API, apart from special cases" +
@@ -133,7 +135,35 @@ public enum DefinedFaultCategory implements FaultCategory {
                     " non-valid payload type."),
     SCHEMA_STATUS_NO_501_IF_IMPLEMENTED(205, "Schema Violation: no-501-if-implemented", "501OnDeclaredEndpoint",
             "If a schema defines an endpoint, then a call on it should not return a 501 Non-Implemented."),
-    SCHEMA_VALIDATION_BYPASS(206, "Received Success Response When Sending Wrong Data",
+    SCHEMA_INVALID_RESPONSE_STATUS(206, "Schema Violation: Received A Status Code From API That Is Not Matching Its Schema",
+            "returnsUnknownStatusCode",
+            "A schema, like for example OpenAPI for REST, defines which status codes to expect from an endpoint." +
+                    " If what returned by an API is not conforming to what declared in the schema, then it is a clear fault." +
+                    " But, a schema might still define a 'catch-all' definition for errors, like 'default' for codes in OpenAPI." +
+                    " In those cases, it would not be a fault." +
+                    " At any rate, whether a detected fault is in the API (i.e., it does not conform to the schema) or in the schema" +
+                    " itself (i.e., it is underspecified, or having mistakes) is something that cannot be known for" +
+                    " sure without debugging the issue."),
+    SCHEMA_INVALID_RESPONSE_BODY(207, "Schema Violation: Received A Body Response From API With A Structure/Data That Is Not Matching Its Schema",
+            "returnsMismatchResponseWithSchema",
+            "A schema, like for example OpenAPI for REST, defines the structures not only of the inputs but" +
+                    " also the outputs of the API." +
+                    " If what returned by an API is not conforming to its schema, then it is a clear fault." +
+                    " However, whether the fault is in the API (i.e., it does not conform to the schema) or in the schema" +
+                    " itself (i.e., it is underspecified, or having mistakes) is something that cannot be known for" +
+                    " sure without debugging the issue."),
+    SCHEMA_INVALID_RESPONSE_HEADERS(208, "Schema Violation: Received Meta-Data Headers From API With A Structure/Data That Is Not Matching Its Schema",
+            "returnsMismatchHeadersWithSchema",
+            "A schema, like for example OpenAPI for REST, defines the structures not only of the inputs but" +
+                    " also the outputs of the API, including possible meta-data like HTTP headers." +
+                    " If what returned by an API is not conforming to its schema, then it is a clear fault." +
+                    " In the case of HTTP headers, though, extra received headers are usually not problematic." +
+                    " What is problematic is a returned header that is specified in the schema, but then the returned value is not" +
+                    " compliant with the defined constraints." +
+                    " However, whether the fault is in the API (i.e., it does not conform to the schema) or in the schema" +
+                    " itself (i.e., it is underspecified, or having mistakes) is something that cannot be known for" +
+                    " sure without debugging the issue."),
+    SCHEMA_VALIDATION_BYPASS(209, "Received Success Response When Sending Wrong Data",
             "successOnInvalidInputs",
             "API inputs might have constraints (e.g., integers in a specific range, and strings matching a" +
                     " given regular expression)." +
@@ -142,16 +172,6 @@ public enum DefinedFaultCategory implements FaultCategory {
                     " mark the request as 'user error'." +
                     " However, if for any reason the request is processed successfully, then it is a fault." +
                     " Either the schema is incorrect, or the API is not properly discarding invalid data."),
-    SCHEMA_VALID_INPUT_REJECTED(207, "Received User Error Response When Sending Valid Data",
-            "rejectedValidInputs",
-            "The converse of 'Received Success Response When Sending Wrong Data'." +
-                    " If all input data satisfies the types and constraints defined in the schema, then the API should not" +
-                    " mark the request as 'user error' (e.g., with a 400 or 422 in REST)." +
-                    " Status codes that do not depend on data validity, like 401, 403, 404, 409 and 429, are not" +
-                    " considered here." +
-                    " Either the schema is incorrect (e.g., it is missing some constraints), or the API rejects valid data." +
-                    " As OpenAPI is not able to express all possible types of input constraints (e.g., inter-parameter dependencies)," +
-                    " depending on the API this oracle might lead to some false positives."),
 
 
 
