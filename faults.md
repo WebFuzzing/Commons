@@ -1,13 +1,15 @@
 # Fault Category Descriptions
 
 ## Summary
-Total: 52
+Total: 53
 
 _HTTP Faults_ (1xx): 26
 
 _Schema Faults_ (2xx): 8
 
 _Security Faults_ (3xx): 18
+
+_Custom Faults_ (9xx): 1
 
 
 ## Details
@@ -65,3 +67,4 @@ _Security Faults_ (3xx): 18
 |315|Excessive Data Exposure|An API response exposed sensitive data that should not be returned to the client, such as fields marked as writeOnly in the schema or unmasked credentials, secrets and personal identifiers. See OWASP API Security Top 10 for more information.|
 |316|Missing Security Headers|The HTTP response omitted standard security headers (such as X-Content-Type-Options, X-Frame-Options, Content-Security-Policy or Cache-Control for sensitive responses) that harden clients against MIME sniffing, framing and caching attacks.|
 |317|LDAP Injection|Input data was not properly sanitized. Its use in LDAP queries led to unauthorized query manipulation, such as altering filters (e.g., via unescaped characters like '(', ')' and '*') to bypass authentication or extract directory data beyond what was intended. See OWASP Top 10 for more information.|
+|900|HTTP/2 Internal Error|With HTTP/2, a server can terminate a stream or connection without sending an HTTP response by signaling the INTERNAL_ERROR error code (0x2), for example in an RST_STREAM or GOAWAY frame. This may indicate an internal server error in the application and should be investigated.|

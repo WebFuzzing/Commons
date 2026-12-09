@@ -32,10 +32,12 @@ public class MarkdownFaults {
         long g1xx = faultCategories.stream().filter(it -> it.getGroup() == G_1XX).count();
         long g2xx = faultCategories.stream().filter(it -> it.getGroup() == G_2XX).count();
         long g3xx = faultCategories.stream().filter(it -> it.getGroup() == G_3XX).count();
-        sb.append("Total: " + (g1xx + g2xx + g3xx)+"\n\n");
-        sb.append("_" + G_1XX.description + "_ (1xx): "+ g1xx+"\n\n");
-        sb.append("_" + G_2XX.description + "_ (2xx): "+ g2xx +"\n\n");
-        sb.append("_" + G_3XX.description + "_ (3xx): "+ g3xx+"\n\n");
+        long g9xx = faultCategories.stream().filter(it -> it.getGroup() == G_9XX).count();
+        sb.append("Total: " + (g1xx + g2xx + g3xx + g9xx) + "\n\n");
+        sb.append("_" + G_1XX.description + "_ (1xx): " + g1xx + "\n\n");
+        sb.append("_" + G_2XX.description + "_ (2xx): " + g2xx + "\n\n");
+        sb.append("_" + G_3XX.description + "_ (3xx): " + g3xx + "\n\n");
+        sb.append("_" + G_9XX.description + "_ (9xx): " + g9xx + "\n\n");
 
         sb.append("\n");
         sb.append("## Details\n");

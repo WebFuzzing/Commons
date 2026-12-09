@@ -414,4 +414,12 @@
   "id" : "SECURITY_LDAP_INJECTION",
   "label" : "F317:LDAP Injection",
   "testCaseLabel" : "vulnerableToLDAPInjection"
+}, {
+  "code" : 900,
+  "descriptiveName" : "HTTP/2 Internal Error",
+  "fullDescription" : "With HTTP/2, a server can terminate a stream or connection without sending an HTTP response by signaling the INTERNAL_ERROR error code (0x2), for example in an RST_STREAM or GOAWAY frame. This may indicate an internal server error in the application and should be investigated.",
+  "group" : "G_9XX",
+  "id" : "HTTP_2_INTERNAL_ERROR",
+  "label" : "F900:HTTP/2 Internal Error",
+  "testCaseLabel" : "http2InternalError"
 } ]

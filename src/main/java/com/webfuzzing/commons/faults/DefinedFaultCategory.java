@@ -282,6 +282,11 @@ public enum DefinedFaultCategory implements FaultCategory {
                     " (e.g., via unescaped characters like '(', ')' and '*') to bypass authentication or extract" +
                     " directory data beyond what was intended." +
                     " See OWASP Top 10 for more information."),
+    HTTP_2_INTERNAL_ERROR(900, "HTTP/2 Internal Error",
+            "http2InternalError",
+            "With HTTP/2, a server can terminate a stream or connection without sending an HTTP response by signaling" +
+                    " the INTERNAL_ERROR error code (0x2), for example in an RST_STREAM or GOAWAY frame." +
+                    " This may indicate an internal server error in the application and should be investigated."),
 
 
 
