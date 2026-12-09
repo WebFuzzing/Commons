@@ -207,6 +207,14 @@
   "label" : "F125:HTTP Violation: Update With Stale ETag Precondition Accepted",
   "testCaseLabel" : "staleEtagAccepted"
 }, {
+  "code" : 126,
+  "descriptiveName" : "HTTP/2 Internal Error",
+  "fullDescription" : "With HTTP/2, a server can terminate a stream or connection without sending an HTTP response by signaling the INTERNAL_ERROR error code (0x2), for example in an RST_STREAM or GOAWAY frame. This may indicate an internal server error in the application and should be investigated.",
+  "group" : "G_1XX",
+  "id" : "HTTP_2_INTERNAL_ERROR",
+  "label" : "F126:HTTP/2 Internal Error",
+  "testCaseLabel" : "http2InternalError"
+}, {
   "code" : 200,
   "descriptiveName" : "Schema Violation: Received A Response From API With A Structure/Data That Is Not Matching Its Schema",
   "fullDescription" : "A schema, like for example OpenAPI for REST, defines the structures not only of the inputs but also the outputs of the API. If what returned by an API is not conforming to its schema, then it is a clear fault. However, whether the fault is in the API (i.e., it does not conform to the schema) or in the schema itself (i.e., it is underspecified, or having mistakes) is something that cannot be known for sure without debugging the issue.",
@@ -414,12 +422,4 @@
   "id" : "SECURITY_LDAP_INJECTION",
   "label" : "F317:LDAP Injection",
   "testCaseLabel" : "vulnerableToLDAPInjection"
-}, {
-  "code" : 900,
-  "descriptiveName" : "HTTP/2 Internal Error",
-  "fullDescription" : "With HTTP/2, a server can terminate a stream or connection without sending an HTTP response by signaling the INTERNAL_ERROR error code (0x2), for example in an RST_STREAM or GOAWAY frame. This may indicate an internal server error in the application and should be investigated.",
-  "group" : "G_9XX",
-  "id" : "HTTP_2_INTERNAL_ERROR",
-  "label" : "F900:HTTP/2 Internal Error",
-  "testCaseLabel" : "http2InternalError"
 } ]
