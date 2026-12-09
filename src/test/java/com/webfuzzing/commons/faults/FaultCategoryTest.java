@@ -8,11 +8,10 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 class FaultCategoryTest {
 
@@ -29,28 +28,12 @@ class FaultCategoryTest {
     }
 
     @Test
-    public void testHttp2InternalErrorCode() {
-        int code = Arrays.stream(DefinedFaultCategory.values())
-                .filter(category -> "HTTP_2_INTERNAL_ERROR".equals(category.getId()))
-                .mapToInt(DefinedFaultCategory::getCode)
-                .findFirst()
-                .orElse(-1);
-
-        assertEquals(900, code);
-    }
-
-    @Test
-    public void testCustomCategoryIsIncludedInMarkdownSummary(@TempDir Path tempDir) throws IOException {
-        DefinedFaultCategory category = Arrays.stream(DefinedFaultCategory.values())
-                .filter(fault -> "HTTP_2_INTERNAL_ERROR".equals(fault.getId()))
-                .findFirst()
-                .get();
+    public void testAllFaultCategoriesMarkdownDoesNotContain9xx(@TempDir Path tempDir) throws IOException {
         Path markdownPath = tempDir.resolve("faults.md");
 
-        MarkdownFaults.createMarkdown(markdownPath.toString(), Collections.singletonList(category));
+        MarkdownFaults.createMarkdown(markdownPath.toString(), Arrays.asList(DefinedFaultCategory.values()));
         String markdown = new String(Files.readAllBytes(markdownPath), StandardCharsets.UTF_8);
 
-        assertTrue(markdown.contains("Total: 1"));
-        assertTrue(markdown.contains("_Custom Faults_ (9xx): 1"));
+        assertFalse(markdown.contains("9xx"));
     }
 }
