@@ -22,7 +22,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
         matrix:
-          os: [ ubuntu-latest, windows-latest, macos-latest ]
+          # Note: removed macos-latest. as of 2026, it is unusable, as practically never available
+          os: [ ubuntu-latest, windows-latest ]
     steps:
       # Checkout code
       - uses: actions/checkout@v4
