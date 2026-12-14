@@ -106,6 +106,11 @@ public enum DefinedFaultCategory implements FaultCategory {
                     " If a resource is modified so that its ETag changes, a subsequent write request (e.g., PUT or PATCH)" +
                     " carrying the old, stale If-Match ETag should be rejected (typically with 412 Precondition Failed)," +
                     " rather than succeeding and overwriting the newer state."),
+    HTTP_2_INTERNAL_ERROR(126, "HTTP/2 Internal Error",
+            "http2InternalError",
+            "With HTTP/2, a server can terminate a stream or connection without sending an HTTP response by signaling" +
+                    " the INTERNAL_ERROR error code (0x2), for example in an RST_STREAM or GOAWAY frame." +
+                    " This may indicate an internal server error in the application and should be investigated."),
 
 
     // 2xx: schema

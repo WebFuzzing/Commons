@@ -1,9 +1,9 @@
 # Fault Category Descriptions
 
 ## Summary
-Total: 52
+Total: 53
 
-_HTTP Faults_ (1xx): 26
+_HTTP Faults_ (1xx): 27
 
 _Schema Faults_ (2xx): 8
 
@@ -39,6 +39,7 @@ _Security Faults_ (3xx): 18
 |123|HTTP Violation: Read Operation Broken After Fuzzing|If a GET operation on an endpoint succeeded before fuzzing, repeating the same valid GET request after fuzzing write operations (e.g., POST, PUT and PATCH) on that path should not fail with a 5xx server error. A server error at this point suggests that a fuzzed write operation stored corrupted data that now breaks subsequent reads.|
 |124|HTTP Violation: Updated Resource State Not Reflected On Subsequent Read|If a resource is successfully updated (e.g., with a PUT or PATCH returning a 2xx status code), reading the resource back with a GET right after should reflect the updated writable fields. If the comparable fields still have their old values or differ from what was sent in the update, the update was silently ignored or not persisted properly.|
 |125|HTTP Violation: Update With Stale ETag Precondition Accepted|Optimistic concurrency control in HTTP uses ETags and the If-Match header to prevent lost updates. If a resource is modified so that its ETag changes, a subsequent write request (e.g., PUT or PATCH) carrying the old, stale If-Match ETag should be rejected (typically with 412 Precondition Failed), rather than succeeding and overwriting the newer state.|
+|126|HTTP/2 Internal Error|With HTTP/2, a server can terminate a stream or connection without sending an HTTP response by signaling the INTERNAL_ERROR error code (0x2), for example in an RST_STREAM or GOAWAY frame. This may indicate an internal server error in the application and should be investigated.|
 |200|Schema Violation: Received A Response From API With A Structure/Data That Is Not Matching Its Schema|A schema, like for example OpenAPI for REST, defines the structures not only of the inputs but also the outputs of the API. If what returned by an API is not conforming to its schema, then it is a clear fault. However, whether the fault is in the API (i.e., it does not conform to the schema) or in the schema itself (i.e., it is underspecified, or having mistakes) is something that cannot be known for sure without debugging the issue.|
 |201|Schema Violation: Invalid Allow HTTP Header|A returned Allow header specifies what operations (e.g., GET and PATCH) are available on a resource. For consistency, this needs to match what actually defined in the schema of the API, apart from special cases such as HEAD and OPTIONS.|
 |202|Schema Violation: no-401-if-no-auth|Should not return a 401 non-authenticated if there is no authentication in the definition of the API (or conversely, authentication definition is wrongly missing).|
