@@ -2,6 +2,11 @@
 
 Under development in `master` branch.
 
+- Faults 0.11.0 breaking changes:
+  - `SCHEMA_VALID_INPUT_REJECTED` from 207 to 200
+  - `SCHEMA_VALIDATION_BYPASS` from 206 to 209
+  - `SCHEMA_INVALID_RESPONSE` is split into `SCHEMA_INVALID_RESPONSE_STATUS`, `SCHEMA_INVALID_RESPONSE_BODY` and `SCHEMA_INVALID_RESPONSE_HEADERS`
+
 # 0.13.0 
 
 - Faults 0.10.0: added new categories

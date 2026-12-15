@@ -112,7 +112,7 @@ $defs:
             maximum: 125
           - type: integer
             minimum: 200
-            maximum: 207
+            maximum: 209
           - type: integer
             minimum: 300
             maximum: 317
