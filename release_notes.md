@@ -2,6 +2,9 @@
 
 Under development in `master` branch.
 
+- Faults 0.11.0: added new categories
+  - 126 HTTP_2_INTERNAL_ERROR
+
 # 0.13.0 
 
 - Faults 0.10.0: added new categories
