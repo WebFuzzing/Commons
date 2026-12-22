@@ -8,7 +8,7 @@ Under development in `master` branch.
   - `SCHEMA_INVALID_RESPONSE` is split into `SCHEMA_INVALID_RESPONSE_STATUS`, `SCHEMA_INVALID_RESPONSE_BODY` and `SCHEMA_INVALID_RESPONSE_HEADERS`
 
 - Faults 0.11.0: added new categories
-  - 126 HTTP_2_INTERNAL_ERROR
+  - 126 `HTTP_2_INTERNAL_ERROR`
 
 # 0.13.0 
 
