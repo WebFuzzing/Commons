@@ -207,6 +207,14 @@
   "label" : "F125:HTTP Violation: Update With Stale ETag Precondition Accepted",
   "testCaseLabel" : "staleEtagAccepted"
 }, {
+  "code" : 126,
+  "descriptiveName" : "HTTP/2 Internal Error",
+  "fullDescription" : "With HTTP/2, a server can terminate a stream or connection without sending an HTTP response by signaling the INTERNAL_ERROR error code (0x2), for example in an RST_STREAM or GOAWAY frame. This may indicate an internal server error in the application and should be investigated.",
+  "group" : "G_1XX",
+  "id" : "HTTP_2_INTERNAL_ERROR",
+  "label" : "F126:HTTP/2 Internal Error",
+  "testCaseLabel" : "http2InternalError"
+}, {
   "code" : 200,
   "descriptiveName" : "Received User Error Response When Sending Valid Data",
   "fullDescription" : "The converse of 'Received Success Response When Sending Wrong Data'. If all input data satisfies the types and constraints defined in the schema, then the API should not mark the request as 'user error' (e.g., with a 400 or 422 in REST). Status codes that do not depend on data validity, like 401, 403, 404, 409 and 429, are not considered here. Either the schema is incorrect (e.g., it is missing some constraints), or the API rejects valid data. As OpenAPI is not able to express all possible types of input constraints (e.g., inter-parameter dependencies), depending on the API this oracle might lead to some false positives.",

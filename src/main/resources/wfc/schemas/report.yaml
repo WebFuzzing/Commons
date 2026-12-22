@@ -109,7 +109,7 @@ $defs:
         anyOf:
           - type: integer
             minimum: 100
-            maximum: 125
+            maximum: 126
           - type: integer
             minimum: 200
             maximum: 209
